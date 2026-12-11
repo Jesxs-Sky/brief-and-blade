@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1F1B16" />
+    <meta
+      name="description"
+      content="Brief & Blade combina encargos realistas de diseño gráfico con reglas técnicas de márgenes, sangrado y corte."
+    />
+
+    <!-- Evita parpadeo inicial aplicando el tema guardado antes de montar React -->
+    <script>
+      (() => {
+        try {
+          const saved = window.localStorage.getItem("bb_theme_mode");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isNight = saved === "night" || (!saved && prefersDark);
+          const root = document.documentElement;
+          root.classList.toggle("theme-night", isNight);
+          root.dataset.theme = isNight ? "night" : "paper";
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute("content", isNight ? "#141210" : "#1F1B16");
+          }
+        } catch {
+          // Ignorar si localStorage no está disponible
+        }
+      })();
+    </script>
+
+    <!-- Tipografías gratuitas: Instrument Serif, Instrument Sans y JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicons y manifiesto de Brief & Blade -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <title>Brief &amp; Blade — Encargos y márgenes para diseño gráfico</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

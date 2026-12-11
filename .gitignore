@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+
+# Builds y archivos generados
+dist/
+build/
+out/
+*.local
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Flutter / Dart
+**/ios/Flutter/.last_build_id
+**/android/**/generated/
+**/android/.gradle/
+**/android/local.properties
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
